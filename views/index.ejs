@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>料理記録一覧</title>
+  </head>
+  <body>
+    <div id="auth-area"></div>
+    <script src="/auth.js"></script>
+    <h1>料理記録一覧</h1>
+    <p><a href="/maker">作った人の入力ページ</a></p>
+    <ul>
+      <% if (dishes.length === 0) { %>
+        <li>記録がありません</li>
+      <% } %>
+      <% dishes.forEach(function(dish){ %>
+        <li>
+          <a href="/dish/<%= dish.id %>"><%= dish.name %></a>
+          （<%= dish.createdAt.toISOString().slice(0,10) %>）
+          - 食べた人: <%= dish.comments.length %> 人
+        </li>
+      <% }) %>
+    </ul>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+prisma/dev.db
+.env
+better-auth.sql
+/node_modules
+.DS_Store
+npm-debug.log
+dist/
+/.env.local
+/.env.*.local
+.idea/
+.vscode/
